@@ -247,7 +247,7 @@ function! s:LoadProvider() abort
         return
     endtry
 
-    let l:provider.config = config
+    let l:provider.config = l:config
 
     return l:provider
 endfunction
