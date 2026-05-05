@@ -57,10 +57,15 @@ def get_openai_completion(
         "temperature": config.temperature,
         "max_tokens": config.max_tokens,
         "top_p": 1,
-        "presence_penalty": config.presence_penalty,
-        "frequency_penalty": config.frequency_penalty,
         "stream": True,
     }
+
+    # Only add penalty parameters if they're non-zero
+    # (Some OpenAI-compatible APIs like Gemini don't support these)
+    if config.presence_penalty != 0:
+        data["presence_penalty"] = config.presence_penalty
+    if config.frequency_penalty != 0:
+        data["frequency_penalty"] = config.frequency_penalty
 
     if config.use_chat_api:
         data["messages"] = (
